@@ -31,6 +31,56 @@
 @media(max-width:900px){.opsrow{grid-template-columns:1fr}}
 @media(max-width:520px){.workload-row{grid-template-columns:95px 1fr 24px;gap:8px}}
 
+
+/* Full command-centre visual refresh — inspired by modern property-ops dashboards */
+:root{--ink:#172c32;--muted:#71858a;--line:#e5ecea;--bg:#f3f7f6;--white:#fff;--navy:#123b38;--blue:#167c72;--teal:#16a085;--amber:#c98b32;--red:#c75c61;--shadow:0 7px 24px rgba(20,57,52,.055)}
+body{background:#f3f7f6;color:#183238;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.layout{grid-template-columns:252px minmax(0,1fr);background:#f3f7f6}
+.sidebar{background:linear-gradient(180deg,#123b38 0%,#102f30 100%);padding:27px 18px;color:#d8e9e5}
+.logo{font-size:21px;letter-spacing:.7px;padding:2px 13px 38px}.logo span{color:#54d6b3}
+.workspace{color:#789b95;font-size:10px;letter-spacing:1.7px;padding:0 13px 13px}
+.nav a{color:#afc7c1;border-radius:10px;padding:13px 14px;margin:5px 0;font-weight:600;transition:.18s}
+.nav a:hover{background:#ffffff12;color:#fff}.nav a.active{background:#1f5750;color:#fff;box-shadow:inset 3px 0 #5ad2ae}
+.nav a .ico{font-size:17px}.sidebottom{border-color:#ffffff20;color:#8eaaa4}
+.topbar{height:76px;padding:0 38px;background:#fff;border-bottom:1px solid #e5ecea}
+.crumb{font-size:12px;color:#829397}.profile{font-size:12px;color:#385157}.avatar{background:#e2f4ee;color:#167c72}
+.content{max-width:1600px;padding:34px 38px 48px}
+.pagehead{align-items:center;margin-bottom:26px}
+.kicker{color:#168476;letter-spacing:1.8px}
+.pagehead h1{font-size:30px;letter-spacing:-.9px;color:#18383a;margin:8px 0 7px}
+.pagehead p{font-size:13px;color:#809195}
+.datechip{border:1px solid #dfeae6;background:#fff;color:#58716d;border-radius:9px;padding:11px 14px}
+.stats{gap:15px;margin-bottom:19px}
+.stat{border:1px solid #e5ecea;border-radius:14px;padding:19px 19px 17px;box-shadow:0 5px 20px rgba(20,57,52,.035);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#d7e8e3}
+.stat:nth-child(2):after{background:#d4a34e}.stat:nth-child(3):after{background:#5d9cc5}.stat:nth-child(4):after{background:#20a47c}.stat:nth-child(5):after{background:#cc6c70}
+.stathead{font-size:11px;color:#7c9092}.staticon{background:#e8f4f0;color:#168476}
+.stat:nth-child(2) .staticon{background:#fff5e7;color:#b77d26}.stat:nth-child(3) .staticon{background:#eaf4fa;color:#4a8bb5}.stat:nth-child(4) .staticon{background:#e7f6ef;color:#168b68}.stat:nth-child(5) .staticon{background:#fff0f0;color:#bd5c62}
+.number{font-size:29px;color:#18383a;margin-top:12px}.sub{font-size:10px;color:#9aa9a8}
+.opsrow{gap:17px;margin-bottom:19px}
+.ops-panel,.panel{border:1px solid #e4ece9;border-radius:14px;box-shadow:0 5px 22px rgba(20,57,52,.04)}
+.ops-head,.panelhead{padding:19px 21px;border-bottom:1px solid #edf1ef}
+.ops-head h2,.panelhead h2{font-size:14px;color:#244347}.ops-head p,.panelhead p{color:#8a9a9c}
+.ops-chip{background:#e8f5f0;color:#167b6e;letter-spacing:.5px}
+.workload-track{background:#edf3f1}.workload-fill{background:linear-gradient(90deg,#167c72,#42b99b)}
+.activity-dot{background:#1b9b83}
+.filters{padding:15px 20px;background:#fff}
+input,select,textarea{border-color:#e0e9e6;border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:#54a99b;box-shadow:0 0 0 3px #16847616}
+th{background:#f7faf9;color:#829493;font-size:9px;letter-spacing:1px;padding:13px 15px}
+td{padding:15px;border-top:1px solid #eef2f0;color:#4c6264;font-size:11px}
+tbody tr:hover{background:#f8fbfa}
+.claimno{color:#176e65}.serial{color:#8b9b9b}.manager small{color:#96a6a5}
+.miniavatar{background:#e6f3ef;color:#167c72}
+.status{letter-spacing:.1px}.s-new{background:#eff2f2;color:#667a7a}.s-inspection{background:#fff5e5;color:#a66b16}.s-approved{background:#e6f6ef;color:#16815d}.s-rejected{background:#ffeded;color:#bb4e56}
+.btn{background:#176e65;border-radius:8px;padding:8px 11px}.btn:hover{filter:brightness(1.08)}
+.btn.light{background:#eaf4f1;color:#176e65}.btn.green{background:#168b68}.btn.red{background:#c5545b}
+.sidepanel{padding:19px 20px}.sidepanel h2{color:#244347}.manageritem{border-color:#edf1ef}
+.note{background:#f0f7f4;color:#607975}
+.footer{color:#9aabaa}
+@media(max-width:1100px){.layout{grid-template-columns:205px 1fr}.content{padding:27px 23px}}
+@media(max-width:760px){.layout{display:block}.topbar{padding:0 16px}.content{padding:22px 15px}.pagehead h1{font-size:25px}}
+
 </style>
 </head>
 <body>
@@ -48,7 +98,7 @@
 <div class="main">
 <header class="topbar"><div class="crumb">Operations <span style="color:#c2cad5">/</span> <strong>Warranty Hub</strong></div><div class="profile"><div class="avatar">WH</div><span>Warranty Team</span></div></header>
 <main class="content">
-  <section class="pagehead"><div><div class="kicker">Claims management platform</div><h1>Warranty Hub</h1><p>Monitor battery warranty claims, manager ownership and resolution progress.</p></div><div class="datechip">● Live dashboard view &nbsp;·&nbsp; Demo data</div></section>
+  <section class="pagehead"><div><div class="kicker">WARRANTY OPERATIONS · COMMAND CENTRE</div><h1>Warranty Hub</h1><p>Your command centre for warranty operations, team performance and claim resolution.</p></div><div class="datechip">● Live dashboard view &nbsp;·&nbsp; Demo data</div></section>
   <section class="stats" aria-label="Claim summary">
     <div class="stat"><div class="stathead">Total claims <span class="staticon">▤</span></div><div class="number" id="total">15</div><div class="sub">All registered claims</div></div>
     <div class="stat"><div class="stathead">New claims <span class="staticon">＋</span></div><div class="number" id="newCount">0</div><div class="sub">Awaiting inspection</div></div>
