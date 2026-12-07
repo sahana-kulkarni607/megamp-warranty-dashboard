@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warranty Hub | Megamp</title>
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">MEGAMP<span>.</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Warranty Hub</span></a>
+    <a class="nav" href="#claims">▤ <span>All Claims</span></a>
+    <a class="nav" href="#managers">♙ <span>Manager Overview</span></a>
+    <div class="side-bottom"><span class="online"></span> Demo environment<br><small>Warranty Operations · v3.0</small></div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><span class="muted">Operations</span><span class="slash"> / </span><strong>Warranty Hub</strong></div>
+      <div class="user"><span class="user-avatar">WH</span><span>Warranty Team</span><span class="online"></span></div>
+    </header>
+
+    <section class="content">
+      <div class="heading">
+        <div><div class="eyebrow">WARRANTY OPERATIONS · COMMAND CENTRE</div>
+          <h1>Warranty Hub</h1>
+          <p>Track claims, monitor manager workload and keep every resolution moving.</p>
+        </div>
+        <div class="live-chip"><span class="online"></span> LIVE DEMO VIEW</div>
+      </div>
+
+      <section class="stats">
+        <article class="stat"><div class="stat-top">Total claims <span class="stat-icon purple">▤</span></div><strong id="total">15</strong><small>All registered claims</small></article>
+        <article class="stat"><div class="stat-top">New claims <span class="stat-icon amber">＋</span></div><strong id="newCount">0</strong><small>Awaiting inspection</small></article>
+        <article class="stat"><div class="stat-top">In inspection <span class="stat-icon blue">⌕</span></div><strong id="inspectionCount">0</strong><small>Being reviewed</small></article>
+        <article class="stat"><div class="stat-top">Approved <span class="stat-icon green">✓</span></div><strong id="approvedCount">0</strong><small>Claims accepted</small></article>
+        <article class="stat"><div class="stat-top">Rejected <span class="stat-icon red">×</span></div><strong id="rejectedCount">0</strong><small>Claims declined</small></article>
+      </section>
+
+      <section class="insights">
+        <article class="panel">
+          <div class="panel-title"><div><h2>Team workload</h2><p>Claim ownership across the warranty team</p></div><span class="tag">MANAGER VIEW</span></div>
+          <div class="workload" id="workload"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><div><h2>Latest activity</h2><p>Recent claim handling updates</p></div><span class="tag">ACTIVITY LOG</span></div>
+          <div class="activity" id="activity"></div>
+        </article>
+      </section>
+
+      <section class="panel claims-panel" id="claims">
+        <div class="panel-title claims-title"><div><h2>Warranty claims</h2><p>Search, review ownership and update claim progress.</p></div><button class="btn secondary" onclick="resetDemo()">Reset demo data</button></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="⌕  Search claim number or serial number...">
+          <select id="statusFilter"><option value="All">All statuses</option><option>New</option><option>Inspection</option><option>Approved</option><option>Rejected</option></select>
+          <select id="managerFilter"><option value="All">All managers</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Claim ID</th><th>Battery / Serial</th><th>Assigned manager</th><th>Last handling update</th><th>Status</th><th>Action</th></tr></thead><tbody id="claimsBody"></tbody></table></div>
+      </section>
+
+      <section class="panel manager-panel" id="managers">
+        <div class="panel-title"><div><h2>Manager overview</h2><p>Assigned claims and handling responsibilities</p></div></div>
+        <div class="manager-grid" id="managerList"></div>
+      </section>
+      <footer>Megamp Warranty Hub · Sample information for demonstration only · No backend connected</footer>
+    </section>
+  </main>
+</div>
+
+<div class="modal-back" id="modalBack">
+  <section class="modal">
+    <div class="modal-head"><div><span class="eyebrow">CLAIM WORKSPACE</span><h2 id="modalTitle">Claim details</h2></div><button class="close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveHandling()">Save changes</button></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const seed = [
+{claimNo:"WC-1001",serial:"MB12-240518-0042",model:"MB-12V-100Ah",city:"Mysuru",date:"2026-11-28",status:"New",manager:"Ananya Rao",role:"Claims Executive",note:"Claim registered; documents awaiting review.",history:["Claim registered by service desk."]},
+{claimNo:"WC-1002",serial:"MB24-240602-0108",model:"MB-24V-150Ah",city:"Bengaluru",date:"2026-11-27",status:"Inspection",manager:"Rahul Menon",role:"Technical Manager",note:"Battery test scheduled; voltage report under review.",history:["Claim registered by service desk.","Inspection initiated; diagnostic report requested."]},
+{claimNo:"WC-1003",serial:"MB12-240615-0021",model:"MB-12V-100Ah",city:"Hubballi",date:"2026-11-26",status:"Approved",manager:"Priya Nair",role:"Warranty Manager",note:"Manufacturing defect verified; replacement approved.",history:["Claim registered.","Inspection completed; manufacturing defect verified.","Warranty replacement approved."]},
+{claimNo:"WC-1004",serial:"MB48-240701-0087",model:"MB-48V-200Ah",city:"Mangaluru",date:"2026-11-25",status:"Rejected",manager:"Kiran Shetty",role:"Claims Executive",note:"Physical damage found outside warranty coverage.",history:["Claim registered.","Inspection completed; physical damage found.","Claim rejected as out of warranty scope."]},
+{claimNo:"WC-1005",serial:"MB24-240714-0033",model:"MB-24V-150Ah",city:"Belagavi",date:"2026-11-24",status:"New",manager:"Ananya Rao",role:"Claims Executive",note:"Customer invoice received; initial validation pending.",history:["Claim registered; invoice received."]},
+{claimNo:"WC-1006",serial:"MB12-240729-0094",model:"MB-12V-120Ah",city:"Tumakuru",date:"2026-11-23",status:"Inspection",manager:"Rahul Menon",role:"Technical Manager",note:"Capacity test in progress at service centre.",history:["Claim registered.","Battery capacity test started."]},
+{claimNo:"WC-1007",serial:"MB48-240805-0016",model:"MB-48V-200Ah",city:"Chennai",date:"2026-11-22",status:"Approved",manager:"Priya Nair",role:"Warranty Manager",note:"Performance issue confirmed; claim approved.",history:["Claim registered.","Performance inspection completed.","Claim approved for warranty service."]},
+{claimNo:"WC-1008",serial:"MB24-240819-0065",model:"MB-24V-150Ah",city:"Hyderabad",date:"2026-11-21",status:"New",manager:"Kiran Shetty",role:"Claims Executive",note:"Serial number verified; inspection slot to be assigned.",history:["Claim registered; serial number verified."]},
+{claimNo:"WC-1009",serial:"MB12-240902-0048",model:"MB-12V-100Ah",city:"Pune",date:"2026-11-20",status:"Rejected",manager:"Ananya Rao",role:"Claims Executive",note:"Warranty period expired before claim date.",history:["Claim registered.","Purchase date checked; warranty period found expired.","Claim rejected."]},
+{claimNo:"WC-1010",serial:"MB48-240917-0072",model:"MB-48V-200Ah",city:"Kochi",date:"2026-11-19",status:"Inspection",manager:"Rahul Menon",role:"Technical Manager",note:"Load test completed; awaiting manager recommendation.",history:["Claim registered.","Load test completed; recommendation pending."]},
+{claimNo:"WC-1011",serial:"MB24-241003-0029",model:"MB-24V-150Ah",city:"Coimbatore",date:"2026-11-18",status:"New",manager:"Priya Nair",role:"Warranty Manager",note:"Awaiting customer usage details and invoice copy.",history:["Claim registered; additional documents requested."]},
+{claimNo:"WC-1012",serial:"MB12-241018-0051",model:"MB-12V-120Ah",city:"Davangere",date:"2026-11-17",status:"Approved",manager:"Kiran Shetty",role:"Claims Executive",note:"Battery fault confirmed; repair authorization issued.",history:["Claim registered.","Fault confirmed by technical team.","Repair authorization issued."]},
+{claimNo:"WC-1013",serial:"MB48-241102-0090",model:"MB-48V-200Ah",city:"Vijayawada",date:"2026-11-16",status:"Inspection",manager:"Rahul Menon",role:"Technical Manager",note:"Visual inspection completed; electrical test pending.",history:["Claim registered.","Visual inspection completed; electrical test pending."]},
+{claimNo:"WC-1014",serial:"MB24-241117-0038",model:"MB-24V-150Ah",city:"Salem",date:"2026-11-15",status:"New",manager:"Ananya Rao",role:"Claims Executive",note:"New claim assigned; customer contact pending.",history:["Claim registered and assigned."]},
+{claimNo:"WC-1015",serial:"MB12-241201-0064",model:"MB-12V-100Ah",city:"Udupi",date:"2026-11-14",status:"Rejected",manager:"Priya Nair",role:"Warranty Manager",note:"Evidence indicates incorrect charging conditions.",history:["Claim registered.","Inspection found incorrect charging conditions.","Claim rejected with reason recorded."]}
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+let claims=clone(seed), selected=null;
+const managers=[...new Set(seed.map(c=>c.manager))];
+const $=id=>document.getElementById(id);
+const initials=n=>n.split(" ").map(x=>x[0]).join("");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+  $("total").textContent=claims.length;
+  ["New","Inspection","Approved","Rejected"].forEach(s=>$(s.toLowerCase()+"Count").textContent=claims.filter(c=>c.status===s).length);
+  const q=$("search").value.trim().toLowerCase(), f=$("statusFilter").value, m=$("managerFilter").value;
+  const rows=claims.filter(c=>(c.claimNo.toLowerCase().includes(q)||c.serial.toLowerCase().includes(q))&&(f==="All"||c.status===f)&&(m==="All"||c.manager===m));
+  $("claimsBody").innerHTML=rows.length?rows.map(c=>{
+    let action=c.status==="New"?`<button class="btn small" onclick="changeStatus('${c.claimNo}','Inspection')">Start review</button>`:c.status==="Inspection"?`<button class="btn small approve" onclick="changeStatus('${c.claimNo}','Approved')">Approve</button> <button class="btn small reject" onclick="changeStatus('${c.claimNo}','Rejected')">Reject</button>`:`<button class="btn small secondary" disabled>Completed</button>`;
+    return `<tr><td><b class="claim-id">${c.claimNo}</b><small>${c.city} · ${c.date}</small></td><td><b>${c.model}</b><small class="mono">${c.serial}</small></td><td><div class="manager"><span class="manager-avatar">${initials(c.manager)}</span><span>${esc(c.manager)}<small>${esc(c.role)}</small></span></div></td><td class="note-cell">${esc(c.note)}</td><td><span class="status ${c.status.toLowerCase()}">${c.status}</span></td><td><button class="btn secondary small" onclick="openDetails('${c.claimNo}')">View</button> ${action}</td></tr>`;
+  }).join(""):`<tr><td colspan="6" class="empty">No claims match your filters.</td></tr>`;
+  $("managerFilter").innerHTML='<option value="All">All managers</option>'+managers.map(n=>`<option ${n===m?'selected':''}>${esc(n)}</option>`).join("");
+  $("managerList").innerHTML=managers.map(n=>{const list=claims.filter(c=>c.manager===n),role=list[0]?.role||"";return `<div class="manager-card"><span class="manager-avatar large">${initials(n)}</span><div><b>${esc(n)}</b><small>${esc(role)}</small></div><strong>${list.length}<small>claims</small></strong></div>`}).join("");
+  $("workload").innerHTML=managers.map(n=>{const count=claims.filter(c=>c.manager===n).length,pct=Math.round(count/claims.length*100);return `<div class="load-row"><span>${esc(n)}</span><div class="track"><i style="width:${pct}%"></i></div><b>${count}</b></div>`}).join("");
+  $("activity").innerHTML=claims.slice().reverse().slice(0,5).map(c=>`<div class="activity-row"><i></i><div><b>${c.claimNo}</b> · ${esc(c.history[c.history.length-1])}<small>${esc(c.manager)} · ${c.status}</small></div></div>`).join("");
+}
+function changeStatus(no,status){const c=claims.find(x=>x.claimNo===no);if(!c)return;c.status=status;c.note=status==="Inspection"?"Inspection started; technical checks are in progress.":status==="Approved"?"Claim approved; next steps communicated to customer.":"Claim rejected; decision communicated.";c.history.push("Status updated to "+status+".");render();notify(no+" moved to "+status+".");}
+function openDetails(no){selected=claims.find(c=>c.claimNo===no);if(!selected)return;const c=selected;$("modalTitle").textContent="Claim details · "+c.claimNo;$("modalBody").innerHTML=`<div class="detail-grid"><div><small>Battery model</small><b>${esc(c.model)}</b></div><div><small>Serial number</small><b>${esc(c.serial)}</b></div><div><small>Customer city</small><b>${esc(c.city)}</b></div><div><small>Current status</small><b>${c.status}</b></div></div><label>Reassign manager</label><select id="managerSelect">${managers.map(n=>`<option ${n===c.manager?'selected':''}>${esc(n)}</option>`).join("")}</select><label>Latest handling note</label><textarea id="handlingNote">${esc(c.note)}</textarea><label>Handling history</label><div class="history">${c.history.map((h,i)=>`<p><b>Update ${i+1}</b><br>${esc(h)}</p>`).join("")}</div>`;$("modalBack").classList.add("show");}
+function saveHandling(){if(!selected)return;const manager=$("managerSelect").value,note=$("handlingNote").value.trim();if(!note){notify("Please enter a handling note.");return;}selected.manager=manager;selected.role=manager==="Rahul Menon"?"Technical Manager":manager==="Priya Nair"?"Warranty Manager":"Claims Executive";selected.note=note;selected.history.push("Assigned to "+manager+". Handling note: "+note);render();closeModal();notify("Claim handling details saved.");}
+function closeModal(){$("modalBack").classList.remove("show");selected=null;}
+function resetDemo(){claims=clone(seed);$("search").value="";$("statusFilter").value="All";$("managerFilter").value="All";render();notify("Demo data reset.");}
+let toastTimer;function notify(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400);}
+$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("managerFilter").addEventListener("change",render);$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal();});
+render();
+</script>
+</body>
+</html>
