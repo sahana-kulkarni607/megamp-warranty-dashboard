@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megamp | Battery Warranty Claims</title>
+<style>
+:root{--navy:#14233f;--orange:#f28c28;--bg:#f4f6fa;--muted:#68758a;--line:#e4e9f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:#202b3c}
+.topbar{background:var(--navy);color:white;padding:20px max(22px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;font-size:21px;letter-spacing:1px}.brand span{color:var(--orange)}.topnote{font-size:13px;color:#cbd4e2}
+main{max-width:1200px;margin:32px auto;padding:0 22px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.eyebrow{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.heading h1{margin:7px 0 5px;font-size:29px;color:var(--navy)}.heading p{margin:0;color:var(--muted);font-size:14px}
+.pill{background:#fff4e8;color:#a95c13;border:1px solid #ffe0bd;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px #14233f08}.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat .num{font-size:29px;font-weight:800;color:var(--navy);margin-top:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#8793a5}.dot.new{background:#718096}.dot.inspect{background:#e9a23b}.dot.approved{background:#20a477}.dot.rejected{background:#dd6262}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #14233f08;overflow:hidden}.panelhead{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line)}.panelhead h2{font-size:17px;margin:0;color:var(--navy)}.tools{display:flex;gap:10px;flex-wrap:wrap}.tools input,.tools select{border:1px solid #d9e0e9;background:#fff;border-radius:8px;padding:10px 12px;font-size:13px;color:#27364b;outline:none}.tools input{width:260px}.tools input:focus,.tools select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f28c2820}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{text-align:left;padding:13px 18px;background:#f8f9fc;color:#68758a;font-size:11px;text-transform:uppercase;letter-spacing:.7px}td{padding:16px 18px;border-top:1px solid #edf0f4;font-size:13px}tbody tr:hover{background:#fbfcfe}.claim{font-weight:750;color:var(--navy)}.serial{font-family:ui-monospace,Consolas,monospace;color:#66758a;font-size:12px}.status{display:inline-flex;align-items:center;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:750}.s-new{background:#eef1f5;color:#586579}.s-inspection{background:#fff4df;color:#9b6414}.s-approved{background:#e5f6ef;color:#137a56}.s-rejected{background:#fdeaea;color:#b44747}
+.action{border:0;border-radius:7px;padding:8px 11px;font-weight:700;font-size:12px;cursor:pointer;background:var(--navy);color:white}.action:hover{background:#243b64}.action.approve{background:#16845f}.action.reject{background:#bd4e4e}.action:disabled{background:#d8dee7;color:#788395;cursor:not-allowed}.actions{display:flex;gap:6px}.empty{text-align:center;color:var(--muted);padding:35px}.footer{color:#8a95a5;text-align:center;font-size:12px;margin:18px 0 30px}.toast{position:fixed;right:22px;bottom:22px;background:#14233f;color:white;padding:13px 18px;border-radius:9px;box-shadow:0 8px 28px #0002;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:flex-start;flex-direction:column}.panelhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.tools input{flex:1;min-width:180px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px}.stat .num{font-size:24px}.heading h1{font-size:24px}.topnote{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">MEGAMP<span>.</span></div><div class="topnote">Warranty Operations · Internal Dashboard</div></header>
+<main>
+  <section class="heading"><div><div class="eyebrow">Operations overview</div><h1>Battery Warranty Claims</h1><p>Track, review and update customer battery warranty claims.</p></div><div class="pill">● Demo data · 15 sample claims</div></section>
+  <section class="stats" aria-label="Claim summary">
+    <div class="stat"><div class="label">Total claims</div><div class="num" id="total">15</div></div>
+    <div class="stat"><div class="label"><i class="dot new"></i>New</div><div class="num" id="newCount">0</div></div>
+    <div class="stat"><div class="label"><i class="dot inspect"></i>Inspection</div><div class="num" id="inspectionCount">0</div></div>
+    <div class="stat"><div class="label"><i class="dot approved"></i>Approved</div><div class="num" id="approvedCount">0</div></div>
+    <div class="stat"><div class="label"><i class="dot rejected"></i>Rejected</div><div class="num" id="rejectedCount">0</div></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><h2>All warranty claims</h2><div class="tools"><input id="search" type="search" placeholder="Search claim number or serial…" aria-label="Search claim number or serial"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>New</option><option>Inspection</option><option>Approved</option><option>Rejected</option></select></div></div>
+    <div class="tablewrap"><table><thead><tr><th>Claim number</th><th>Serial number</th><th>Battery model</th><th>City</th><th>Claim date</th><th>Status</th><th>Action</th></tr></thead><tbody id="claimsBody"></tbody></table></div>
+  </section>
+  <div class="footer">Megamp Battery Warranty Claims Dashboard · Sample information for demonstration only</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const claims = [
+{claimNo:"WC-1001",serial:"MB12-240518-0042",model:"MB-12V-100Ah",city:"Mysuru",date:"2026-11-28",status:"New"},
+{claimNo:"WC-1002",serial:"MB24-240602-0108",model:"MB-24V-150Ah",city:"Bengaluru",date:"2026-11-27",status:"Inspection"},
+{claimNo:"WC-1003",serial:"MB12-240615-0021",model:"MB-12V-100Ah",city:"Hubballi",date:"2026-11-26",status:"Approved"},
+{claimNo:"WC-1004",serial:"MB48-240701-0087",model:"MB-48V-200Ah",city:"Mangaluru",date:"2026-11-25",status:"Rejected"},
+{claimNo:"WC-1005",serial:"MB24-240714-0033",model:"MB-24V-150Ah",city:"Belagavi",date:"2026-11-24",status:"New"},
+{claimNo:"WC-1006",serial:"MB12-240729-0094",model:"MB-12V-120Ah",city:"Tumakuru",date:"2026-11-23",status:"Inspection"},
+{claimNo:"WC-1007",serial:"MB48-240805-0016",model:"MB-48V-200Ah",city:"Chennai",date:"2026-11-22",status:"Approved"},
+{claimNo:"WC-1008",serial:"MB24-240819-0065",model:"MB-24V-150Ah",city:"Hyderabad",date:"2026-11-21",status:"New"},
+{claimNo:"WC-1009",serial:"MB12-240902-0048",model:"MB-12V-100Ah",city:"Pune",date:"2026-11-20",status:"Rejected"},
+{claimNo:"WC-1010",serial:"MB48-240917-0072",model:"MB-48V-200Ah",city:"Kochi",date:"2026-11-19",status:"Inspection"},
+{claimNo:"WC-1011",serial:"MB24-241003-0029",model:"MB-24V-150Ah",city:"Coimbatore",date:"2026-11-18",status:"New"},
+{claimNo:"WC-1012",serial:"MB12-241018-0051",model:"MB-12V-120Ah",city:"Davangere",date:"2026-11-17",status:"Approved"},
+{claimNo:"WC-1013",serial:"MB48-241102-0090",model:"MB-48V-200Ah",city:"Vijayawada",date:"2026-11-16",status:"Inspection"},
+{claimNo:"WC-1014",serial:"MB24-241117-0038",model:"MB-24V-150Ah",city:"Salem",date:"2026-11-15",status:"New"},
+{claimNo:"WC-1015",serial:"MB12-241201-0064",model:"MB-12V-100Ah",city:"Udupi",date:"2026-11-14",status:"Rejected"}
+];
+const statuses=["New","Inspection","Approved","Rejected"];
+const $=id=>document.getElementById(id);
+function updateCounts(){
+ $("total").textContent=claims.length;
+ statuses.forEach(s=>{$(s.toLowerCase()+"Count").textContent=claims.filter(c=>c.status===s).length;});
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase(), f=$("statusFilter").value;
+ const filtered=claims.filter(c=>(c.claimNo.toLowerCase().includes(q)||c.serial.toLowerCase().includes(q))&&(f==="All"||c.status===f));
+ $("claimsBody").innerHTML=filtered.length?filtered.map(c=>{
+   const badge="s-"+c.status.toLowerCase();
+   let action="";
+   if(c.status==="New") action=`<button class="action" onclick="advance('${c.claimNo}')">Start inspection</button>`;
+   else if(c.status==="Inspection") action=`<div class="actions"><button class="action approve" onclick="decide('${c.claimNo}','Approved')">Approve</button><button class="action reject" onclick="decide('${c.claimNo}','Rejected')">Reject</button></div>`;
+   else action='<button class="action" disabled>Completed</button>';
+   return `<tr><td class="claim">${c.claimNo}</td><td class="serial">${c.serial}</td><td>${c.model}</td><td>${c.city}</td><td>${c.date}</td><td><span class="status ${badge}">${c.status}</span></td><td>${action}</td></tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">No claims match your search.</td></tr>`;
+ updateCounts();
+}
+function advance(no){const c=claims.find(x=>x.claimNo===no);if(c&&c.status==="New"){c.status="Inspection";render();notify(no+" moved to Inspection.");}}
+function decide(no,status){const c=claims.find(x=>x.claimNo===no);if(c&&c.status==="Inspection"){c.status=status;render();notify(no+" marked "+status+".");}}
+let toastTimer;function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400);}
+$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);render();
+</script>
+</body>
+</html>
