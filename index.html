@@ -13,6 +13,24 @@
 .modalback{position:fixed;inset:0;background:#101d32a6;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{background:#fff;width:min(540px,100%);border-radius:15px;box-shadow:0 20px 70px #0003;overflow:hidden}.modalhead{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{font-size:16px;margin:0}.close{border:0;background:#f0f2f6;border-radius:7px;padding:6px 10px;cursor:pointer}.modalbody{padding:20px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:18px}.detailbox{background:#f7f9fc;border-radius:9px;padding:11px}.detailbox small{display:block;color:#8792a3;font-size:10px;margin-bottom:5px}.detailbox strong{font-size:12px}.modal label{display:block;font-size:11px;font-weight:750;color:#56647a;margin:13px 0 6px}.modal select,.modal textarea{width:100%}.modal textarea{min-height:75px;resize:vertical}.history{border-left:2px solid #dfe6f2;margin:14px 0 0 5px;padding-left:14px}.historyitem{position:relative;margin:0 0 13px;font-size:11px;color:#68758a;line-height:1.5}.historyitem:before{content:"";position:absolute;left:-20px;top:4px;width:8px;height:8px;border-radius:50%;background:#6780e9}.historyitem strong{color:#26364e}.modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;right:22px;bottom:22px;background:#172944;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:0 8px 25px #0002;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:8}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1100px){.layout{grid-template-columns:190px 1fr}.stats{grid-template-columns:repeat(3,1fr)}.gridrow{grid-template-columns:1fr}.sidepanel{display:none}}
 @media(max-width:760px){.layout{display:block}.sidebar{display:none}.topbar{height:60px;padding:0 17px}.content{padding:23px 15px}.topbar{padding:0 16px}.pagehead{flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.number{font-size:23px}.panelhead{align-items:flex-start;flex-direction:column}.filters{padding:12px}.filters select{flex:1}.datechip{white-space:normal}}
+
+/* TowerDesk-inspired operations workspace additions */
+.opsrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin:0 0 18px}
+.ops-panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+.ops-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ops-head h2{font-size:14px;margin:0}.ops-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.ops-body{padding:15px 20px}
+.workload-row{display:grid;grid-template-columns:115px 1fr 28px;gap:12px;align-items:center;margin:13px 0;font-size:11px}
+.workload-name{font-weight:700;color:#394962}.workload-track{height:8px;border-radius:20px;background:#edf1f6;overflow:hidden}
+.workload-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4263eb,#20a88b)}
+.workload-value{text-align:right;color:#62718a;font-weight:800}
+.activity-line{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #f0f2f6}
+.activity-line:last-child{border-bottom:0}.activity-dot{width:8px;height:8px;border-radius:50%;background:#5976e8;margin-top:5px;flex:0 0 auto}
+.activity-text{font-size:11px;color:#68758a;line-height:1.5}.activity-text strong{color:#293a54}.activity-text small{display:block;color:#9aa4b2;margin-top:2px}
+.ops-chip{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#edf2ff;color:#4d63c8;white-space:nowrap}
+@media(max-width:900px){.opsrow{grid-template-columns:1fr}}
+@media(max-width:520px){.workload-row{grid-template-columns:95px 1fr 24px;gap:8px}}
+
 </style>
 </head>
 <body>
@@ -37,6 +55,17 @@
     <div class="stat"><div class="stathead">In inspection <span class="staticon">⌕</span></div><div class="number" id="inspectionCount">0</div><div class="sub">Being reviewed</div></div>
     <div class="stat"><div class="stathead">Approved <span class="staticon">✓</span></div><div class="number" id="approvedCount">0</div><div class="sub">Claims accepted</div></div>
     <div class="stat"><div class="stathead">Rejected <span class="staticon">×</span></div><div class="number" id="rejectedCount">0</div><div class="sub">Claims declined</div></div>
+  </section>
+
+  <section class="opsrow" aria-label="Operations overview">
+    <div class="ops-panel">
+      <div class="ops-head"><div><h2>Team workload</h2><p>Claim ownership across the warranty team</p></div><span class="ops-chip">MANAGER VIEW</span></div>
+      <div class="ops-body" id="workloadBoard"></div>
+    </div>
+    <div class="ops-panel">
+      <div class="ops-head"><div><h2>Latest activity</h2><p>Recent claim handling updates</p></div><span class="ops-chip">ACTIVITY LOG</span></div>
+      <div class="ops-body" id="activityFeed"></div>
+    </div>
   </section>
   <div class="gridrow">
     <section class="panel" id="claims">
@@ -98,6 +127,21 @@ function setupManagers(){
  $("managerFilter").innerHTML='<option value="All">All managers</option>'+managers.map(m=>'<option>'+escapeHTML(m)+'</option>').join("");
  $("managerList").innerHTML=managers.map(m=>{let n=claims.filter(c=>c.manager===m).length;let role=claims.find(c=>c.manager===m).role;return '<div class="manageritem"><div class="miniavatar">'+initials(m)+'</div><div><strong>'+escapeHTML(m)+'</strong><small>'+escapeHTML(role)+'</small></div><span class="count">'+n+' claims</span></div>'}).join("");
 }
+
+function renderOps(){
+ const board=managers.map(m=>{
+  const count=claims.filter(c=>c.manager===m).length;
+  const pct=Math.round(count/Math.max(1,claims.length)*100);
+  return '<div class="workload-row"><span class="workload-name">'+escapeHTML(m)+'</span><div class="workload-track"><div class="workload-fill" style="width:'+pct+'%"></div></div><span class="workload-value">'+count+'</span></div>';
+ }).join("");
+ $("workloadBoard").innerHTML=board || '<div class="activity-text">No manager assignments yet.</div>';
+ const activity=claims.slice().reverse().slice(0,5).map(c=>{
+  const last=c.history[c.history.length-1]||"Claim registered.";
+  return '<div class="activity-line"><span class="activity-dot"></span><div class="activity-text"><strong>'+escapeHTML(c.claimNo)+'</strong> · '+escapeHTML(last)+'<small>'+escapeHTML(c.manager)+' · '+escapeHTML(c.status)+'</small></div></div>';
+ }).join("");
+ $("activityFeed").innerHTML=activity || '<div class="activity-text">No recent activity.</div>';
+}
+
 function render(){
  const q=$("search").value.trim().toLowerCase(), f=$("statusFilter").value, m=$("managerFilter").value;
  const rows=claims.filter(c=>(c.claimNo.toLowerCase().includes(q)||c.serial.toLowerCase().includes(q))&&(f==="All"||c.status===f)&&(m==="All"||c.manager===m));
@@ -108,7 +152,7 @@ function render(){
  else action='<button class="btn" disabled>Completed</button>';
  return '<tr><td><span class="claimno">'+c.claimNo+'</span><div class="serial">'+c.city+' · '+c.date+'</div></td><td><span class="model">'+c.model+'</span><div class="serial">'+c.serial+'</div></td><td><div class="manager"><span class="miniavatar">'+initials(c.manager)+'</span><span>'+escapeHTML(c.manager)+'<small>'+escapeHTML(c.role)+'</small></span></div></td><td>'+escapeHTML(c.note)+'</td><td><span class="status '+badge+'">'+c.status+'</span></td><td><button class="btn light" onclick="openDetails(\''+c.claimNo+'\')">View</button> '+action+'</td></tr>';
  }).join(""):'<tr><td colspan="6" style="text-align:center;padding:32px;color:#8b96a6">No claims match your filters.</td></tr>';
- updateCounts();setupManagers();
+ updateCounts();setupManagers();renderOps();
 }
 function changeStatus(no,status){
  const c=claims.find(x=>x.claimNo===no);if(!c)return;
