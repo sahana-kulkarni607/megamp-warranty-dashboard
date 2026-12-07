@@ -1,0 +1,15 @@
+Megamp Battery Warranty Claims Dashboard — Notes
+
+What I would add with more time:
+- Connect the dashboard to a secure backend API and persistent database.
+- Add authentication, role-based access and user management.
+- Add claim creation, editing, pagination, sorting and CSV export.
+- Capture inspection notes, attachments and reasons for approval or rejection.
+- Add a full audit trail, notifications and automated tests.
+- Improve accessibility and add more detailed validation and error handling.
+
+AI tools used:
+- ChatGPT was used as an assistance tool for planning, drafting and reviewing parts of the implementation and documentation. The final code and design should be reviewed and understood by the submitter before submission.
+
+Note:
+- The dashboard currently uses 15 fictional records stored in the page. Changes made in the browser are temporary and reset when the page is refreshed. No backend or real customer data is connected.
